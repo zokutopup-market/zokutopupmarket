@@ -1,0 +1,1737 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>NEXUS | Topup Game & E-Wallet - Future of Digital Topup</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --secondary-dark: #7c3aed;
+            --accent: #06b6d4;
+            --dark: #0f172a;
+            --darker: #020617;
+            --gray: #64748b;
+            --gray-light: #94a3b8;
+            --light: #f8fafc;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --glow: 0 0 20px rgba(99, 102, 241, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, #0f1729 50%, var(--dark) 100%);
+            color: var(--light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(6, 182, 212, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* Loading Screen */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .nexus-loader {
+            text-align: center;
+        }
+
+        .nexus-logo-loader {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+
+        .nexus-logo-loader svg {
+            width: 100%;
+            height: 100%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(0.95); }
+            50% { opacity: 1; transform: scale(1.05); }
+        }
+
+        .loader-text {
+            font-size: 1.2rem;
+            font-weight: 500;
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: 2px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            background: rgba(2, 6, 23, 0.95);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: var(--glow);
+        }
+
+        .logo-icon i {
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .logo-text {
+            font-size: 1.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, white, var(--gray-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-badge {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 0.15rem 0.5rem;
+            border-radius: 20px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-left: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-light);
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: white;
+        }
+
+        .btn-login {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            padding: 0.5rem 1.25rem;
+            border-radius: 40px;
+        }
+
+        .btn-login::after {
+            display: none;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            padding: 8rem 2rem 4rem;
+            max-width: 1280px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            color: var(--primary-light);
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .hero-badge i {
+            font-size: 0.7rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary-light), var(--secondary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            max-width: 550px;
+        }
+
+        .stats-grid {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            background: rgba(255,255,255,0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--glass-border);
+            min-width: 120px;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, white, var(--primary-light));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--gray-light);
+            margin-top: 5px;
+        }
+
+        /* Main Layout */
+        .main-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 2rem 4rem;
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 1.75rem;
+            border: 1px solid var(--glass-border);
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(99, 102, 241, 0.3);
+            box-shadow: var(--glow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .card-header h2 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .card-header h2 i {
+            color: var(--primary);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.5rem;
+            border-radius: 60px;
+            margin-bottom: 1.5rem;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 0.75rem;
+            border: none;
+            background: transparent;
+            font-weight: 500;
+            border-radius: 40px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: var(--gray-light);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: var(--glow);
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 0.8rem;
+            color: var(--gray-light);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 2.5rem;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-control::placeholder {
+            color: var(--gray);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        select.form-control option {
+            background: var(--dark);
+            color: white;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 0.75rem;
+            margin-top: 0.5rem;
+        }
+
+        .product-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .product-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .product-card.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.1));
+            box-shadow: var(--glow);
+        }
+
+        .product-name {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+        }
+
+        .product-price {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--primary-light);
+        }
+
+        .product-original {
+            font-size: 0.65rem;
+            color: var(--gray);
+            text-decoration: line-through;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, var(--success), #059669);
+            color: white;
+            font-size: 0.6rem;
+            padding: 0.2rem 0.5rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .product-badge.hot {
+            background: linear-gradient(135deg, var(--danger), #dc2626);
+        }
+
+        /* Payment Methods */
+        .payment-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .payment-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .payment-item:hover {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.08);
+            transform: translateX(5px);
+        }
+
+        .payment-item.selected {
+            border-color: var(--primary);
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.12), rgba(139, 92, 246, 0.08));
+        }
+
+        .payment-icon {
+            width: 45px;
+            height: 45px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+
+        .payment-info {
+            flex: 1;
+        }
+
+        .payment-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .payment-desc {
+            font-size: 0.65rem;
+            color: var(--gray);
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+            padding: 1.25rem;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: 0.85rem;
+            color: var(--gray-light);
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+            margin: 1rem 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary-light);
+        }
+
+        /* Button */
+        .btn {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 18px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--glow);
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.9);
+            backdrop-filter: blur(20px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            max-width: 450px;
+            width: 90%;
+            padding: 2rem;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+            animation: slideUp 0.4s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .qr-container {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 24px;
+            margin: 1.5rem 0;
+        }
+
+        .qr-svg {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto;
+        }
+
+        .countdown {
+            font-size: 0.8rem;
+            color: var(--warning);
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            z-index: 2000;
+            animation: slideInRight 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        /* Floating Buttons */
+        .float-wa {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.3);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .float-wa:hover {
+            transform: scale(1.1);
+        }
+
+        .float-help {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: var(--glow);
+            transition: all 0.3s;
+            z-index: 100;
+        }
+
+        .float-help:hover {
+            transform: scale(1.1);
+        }
+
+        /* Alert */
+        .alert {
+            padding: 0.75rem;
+            border-radius: 16px;
+            margin-top: 1rem;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .alert-info {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-light);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        /* Footer */
+        .footer {
+            position: relative;
+            z-index: 2;
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(20px);
+            margin-top: 3rem;
+            padding: 3rem 2rem 2rem;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        .footer-grid {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .footer-col h4 {
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .footer-col p, .footer-col a {
+            color: var(--gray-light);
+            font-size: 0.8rem;
+            text-decoration: none;
+            line-height: 1.8;
+        }
+
+        .footer-col a:hover {
+            color: var(--primary-light);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--glass-border);
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero {
+                padding: 6rem 1rem 3rem;
+            }
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            .product-grid {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            .stats-grid {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Screen -->
+<div class="loading-screen" id="loadingScreen">
+    <div class="nexus-loader">
+        <div class="nexus-logo-loader">
+            <svg viewBox="0 0 100 100" fill="none">
+                <path d="M50 10 L90 30 L90 70 L50 90 L10 70 L10 30 Z" stroke="url(#grad)" stroke-width="2" fill="none"/>
+                <path d="M50 25 L75 40 L75 60 L50 75 L25 60 L25 40 Z" stroke="url(#grad)" stroke-width="2" fill="none"/>
+                <circle cx="50" cy="50" r="8" fill="url(#grad)"/>
+                <defs>
+                    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6366f1"/>
+                        <stop offset="100%" stop-color="#8b5cf6"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <div class="loader-text">NEXUS</div>
+        <div style="font-size: 0.7rem; color: #64748b; margin-top: 10px;">Initializing Secure Connection</div>
+    </div>
+</div>
+
+<!-- Floating Buttons -->
+<div class="float-wa" onclick="window.open('https://wa.me/6281234567890', '_blank')">
+    <i class="fab fa-whatsapp" style="color: white; font-size: 1.5rem;"></i>
+</div>
+<div class="float-help" onclick="showHelp()">
+    <i class="fas fa-headset" style="color: white; font-size: 1.2rem;"></i>
+</div>
+
+<!-- Navigation -->
+<nav class="navbar" id="navbar">
+    <div class="nav-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-bolt"></i>
+            </div>
+            <div>
+                <span class="logo-text">NEXUS</span>
+                <span class="logo-badge">BETA</span>
+            </div>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#">Services</a>
+            <a href="#">Promo</a>
+            <a href="#">Tracking</a>
+            <a href="#">Support</a>
+            <a href="#" class="btn-login">Access Portal</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-badge">
+            <i class="fas fa-bolt"></i> NEXT-GEN DIGITAL TOPUP
+            <i class="fas fa-shield-alt"></i>
+        </div>
+        <h1>
+            Power Up Your<br>
+            <span class="hero-gradient">Digital Experience</span>
+        </h1>
+        <p>Experience lightning-fast topup with enterprise-grade security. Seamless, instant, and trusted by thousands.</p>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">100K+</div>
+                <div class="stat-label">Transactions</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.99%</div>
+                <div class="stat-label">Uptime</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">24/7</div>
+                <div class="stat-label">Support</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">&lt;30s</div>
+                <div class="stat-label">Processing</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Grid -->
+<div class="main-grid">
+    <!-- Left Column -->
+    <div>
+        <!-- Service Tabs -->
+        <div class="glass-card">
+            <div class="tabs">
+                <button class="tab active" data-tab="game">
+                    <i class="fas fa-gamepad"></i> Games
+                </button>
+                <button class="tab" data-tab="ewallet">
+                    <i class="fas fa-wallet"></i> E-Wallet
+                </button>
+                <button class="tab" data-tab="voucher">
+                    <i class="fas fa-ticket-alt"></i> Vouchers
+                </button>
+                <button class="tab" data-tab="pulsa">
+                    <i class="fas fa-sim-card"></i> Pulsa
+                </button>
+            </div>
+
+            <!-- Game Panel -->
+            <div id="gamePanel">
+                <div class="form-group">
+                    <label class="form-label">Select Game</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-gamepad"></i>
+                        <select id="gameSelect" class="form-control">
+                            <option value="mlbb">Mobile Legends: Bang Bang</option>
+                            <option value="ff">Free Fire</option>
+                            <option value="pubg">PUBG Mobile</option>
+                            <option value="genshin">Genshin Impact</option>
+                            <option value="valo">Valorant</option>
+                            <option value="cod">Call of Duty Mobile</option>
+                            <option value="lol">League of Legends</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">User ID / Game ID</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="gameUserId" class="form-control" placeholder="Enter your game ID">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Amount <span style="color: var(--primary-light);">(Up to 20% OFF)</span></label>
+                    <div class="product-grid" id="gameProducts"></div>
+                </div>
+            </div>
+
+            <!-- E-Wallet Panel -->
+            <div id="ewalletPanel" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Select E-Wallet</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-wallet"></i>
+                        <select id="walletType" class="form-control">
+                            <option value="gopay">GoPay</option>
+                            <option value="ovo">OVO</option>
+                            <option value="dana">DANA</option>
+                            <option value="linkaja">LinkAja</option>
+                            <option value="shopeepay">ShopeePay</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Registered Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone"></i>
+                        <input type="tel" id="walletPhone" class="form-control" placeholder="Enter phone number">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Amount</label>
+                    <div class="product-grid" id="walletProducts"></div>
+                </div>
+            </div>
+
+            <!-- Voucher Panel -->
+            <div id="voucherPanel" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Select Voucher</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-ticket-alt"></i>
+                        <select id="voucherSelect" class="form-control">
+                            <option value="google">Google Play Gift Card</option>
+                            <option value="itunes">Apple iTunes Gift Card</option>
+                            <option value="steam">Steam Wallet</option>
+                            <option value="psn">PlayStation Network</option>
+                            <option value="xbox">Xbox Gift Card</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Recipient Email</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="voucherEmail" class="form-control" placeholder="Enter email address">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Amount</label>
+                    <div class="product-grid" id="voucherProducts"></div>
+                </div>
+            </div>
+
+            <!-- Pulsa Panel -->
+            <div id="pulsaPanel" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label">Select Provider</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-tower-cell"></i>
+                        <select id="providerSelect" class="form-control">
+                            <option value="telkomsel">Telkomsel</option>
+                            <option value="indosat">Indosat Ooredoo</option>
+                            <option value="xl">XL Axiata</option>
+                            <option value="tri">Tri (3)</option>
+                            <option value="smartfren">Smartfren</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Destination Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="tel" id="pulsaNumber" class="form-control" placeholder="Enter phone number">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Select Amount</label>
+                    <div class="product-grid" id="pulsaProducts"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Promo Banner -->
+        <div class="glass-card" style="background: linear-gradient(135deg, rgba(99,102,241,0.15), rgba(139,92,246,0.1));">
+            <div style="display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;">
+                <div style="background: rgba(255,255,255,0.05); border-radius: 20px; padding: 1rem;">
+                    <i class="fas fa-gift" style="font-size: 2rem; color: var(--primary-light);"></i>
+                </div>
+                <div style="flex: 1;">
+                    <h3 style="margin-bottom: 0.25rem;">Limited Time Offer</h3>
+                    <p style="font-size: 0.8rem; color: var(--gray-light);">Get 10% instant discount + 5% cashback</p>
+                </div>
+                <div style="background: linear-gradient(135deg, var(--primary), var(--secondary)); padding: 0.5rem 1rem; border-radius: 40px;">
+                    <span style="color: white; font-weight: 600; font-size: 0.8rem;">NEXUS10</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right Column - Order Summary -->
+    <div>
+        <div class="glass-card" style="position: sticky; top: 100px;">
+            <div class="card-header">
+                <h2><i class="fas fa-shopping-cart"></i> Order Summary</h2>
+                <i class="fas fa-lock" style="color: var(--success); font-size: 0.7rem;"></i>
+            </div>
+
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span><i class="fas fa-box"></i> Product:</span>
+                    <span id="orderProduct" style="font-weight: 500;">-</span>
+                </div>
+                <div class="summary-row">
+                    <span><i class="fas fa-user-check"></i> Destination:</span>
+                    <span id="orderTarget" style="font-weight: 500;">-</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row">
+                    <span><i class="fas fa-tag"></i> Original Price:</span>
+                    <span id="orderNormal">Rp 0</span>
+                </div>
+                <div class="summary-row">
+                    <span><i class="fas fa-percent"></i> Discount (10%):</span>
+                    <span id="orderDiscount" style="color: var(--success);">- Rp 0</span>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-total">
+                    <span><i class="fas fa-money-bill-wave"></i> Total:</span>
+                    <span id="orderTotal" style="font-size: 1.1rem;">Rp 0</span>
+                </div>
+            </div>
+
+            <div class="card-header" style="margin-top: 1rem;">
+                <h2><i class="fas fa-credit-card"></i> Payment Method</h2>
+            </div>
+            <div class="payment-list" id="paymentMethods"></div>
+
+            <button class="btn btn-primary" id="payBtn" style="margin-top: 1.5rem;">
+                <i class="fas fa-arrow-right"></i> Process Payment
+            </button>
+
+            <div id="transactionStatus"></div>
+
+            <div style="margin-top: 1rem; text-align: center; font-size: 0.65rem; color: var(--gray);">
+                <i class="fas fa-shield-alt"></i> 256-bit SSL Encrypted
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="footer-grid">
+        <div class="footer-col">
+            <h4><i class="fas fa-bolt" style="color: var(--primary-light);"></i> NEXUS</h4>
+            <p>Next-generation digital topup platform with enterprise-grade security and instant delivery.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Services</h4>
+            <p><a href="#">Game Topup</a></p>
+            <p><a href="#">E-Wallet Topup</a></p>
+            <p><a href="#">Voucher Codes</a></p>
+            <p><a href="#">Pulsa & Data</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <p><a href="#">About Us</a></p>
+            <p><a href="#">Privacy Policy</a></p>
+            <p><a href="#">Terms of Service</a></p>
+            <p><a href="#">Security</a></p>
+        </div>
+        <div class="footer-col">
+            <h4>Contact</h4>
+            <p><i class="fab fa-whatsapp"></i> +62 812-3456-7890</p>
+            <p><i class="fas fa-envelope"></i> support@nexus.com</p>
+            <p><i class="fas fa-clock"></i> 24/7 Available</p>
+        </div>
+    </div>
+    <div class="copyright">
+        <p>&copy; 2024 NEXUS. All rights reserved. | Built with <i class="fas fa-heart" style="color: var(--danger);"></i> for the future</p>
+    </div>
+</footer>
+
+<!-- Modal QRIS -->
+<div id="qrModal" class="modal">
+    <div class="modal-content">
+        <i class="fas fa-qrcode" style="font-size: 3rem; color: var(--primary-light);"></i>
+        <h3 style="margin: 1rem 0;">Scan QRIS to Pay</h3>
+        <div class="qr-container">
+            <div class="qr-svg">
+                <svg width="180" height="180" viewBox="0 0 180 180" style="background: white; padding: 10px; border-radius: 16px;">
+                    <rect width="180" height="180" fill="white"/>
+                    <rect x="20" y="20" width="30" height="30" fill="black"/>
+                    <rect x="130" y="20" width="30" height="30" fill="black"/>
+                    <rect x="20" y="130" width="30" height="30" fill="black"/>
+                    <rect x="130" y="130" width="30" height="30" fill="black"/>
+                    <rect x="65" y="65" width="50" height="50" fill="black"/>
+                    <rect x="75" y="75" width="30" height="30" fill="white"/>
+                    <rect x="85" y="85" width="10" height="10" fill="black"/>
+                    <rect x="45" y="90" width="12" height="18" fill="black"/>
+                    <rect x="90" y="45" width="18" height="12" fill="black"/>
+                </svg>
+            </div>
+            <p style="margin-top: 1rem; font-size: 0.8rem;">Scan using GoPay/OVO/DANA or Mobile Banking</p>
+            <div class="countdown" id="countdownTimer">⏱️ Time remaining: 05:00</div>
+        </div>
+        <div id="modalDetail" style="font-size: 0.8rem; color: var(--gray); margin-bottom: 1rem;"></div>
+        <div style="display: flex; gap: 0.75rem;">
+            <button id="closeModalBtn" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Cancel</button>
+            <button id="simulatePaidBtn" class="btn btn-primary">I've Paid</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Data
+    const gameCatalog = {
+        mlbb: [
+            { name: "50 Diamond", price: 15000, normal: 18000, hot: false },
+            { name: "120 Diamond", price: 35000, normal: 42000, hot: true, badge: "+5" },
+            { name: "250 Diamond", price: 70000, normal: 84000, hot: false },
+            { name: "500 Diamond", price: 135000, normal: 162000, hot: true, badge: "+30" },
+            { name: "1000 Diamond", price: 265000, normal: 318000, hot: false }
+        ],
+        ff: [
+            { name: "100 Diamond", price: 20000, normal: 24000, hot: false },
+            { name: "210 Diamond", price: 40000, normal: 48000, hot: true, badge: "+5" },
+            { name: "355 Diamond", price: 65000, normal: 78000, hot: false },
+            { name: "720 Diamond", price: 130000, normal: 156000, hot: true, badge: "+25" }
+        ],
+        pubg: [
+            { name: "60 UC", price: 18000, normal: 21000, hot: false },
+            { name: "325 UC", price: 85000, normal: 100000, hot: true, badge: "+15" },
+            { name: "660 UC", price: 165000, normal: 194000, hot: false }
+        ],
+        genshin: [
+            { name: "60 Genesis", price: 15000, normal: 18000, hot: false },
+            { name: "300 + 30", price: 70000, normal: 84000, hot: true, badge: "+30" },
+            { name: "980 + 110", price: 215000, normal: 258000, hot: false }
+        ],
+        valo: [
+            { name: "125 VP", price: 25000, normal: 30000, hot: false },
+            { name: "500 VP", price: 95000, normal: 114000, hot: false },
+            { name: "1000 VP", price: 185000, normal: 222000, hot: true, badge: "+50" }
+        ],
+        cod: [
+            { name: "80 CP", price: 18000, normal: 21000, hot: false },
+            { name: "420 CP", price: 88000, normal: 105000, hot: true, badge: "+20" },
+            { name: "860 CP", price: 175000, normal: 210000, hot: false }
+        ],
+        lol: [
+            { name: "475 RP", price: 55000, normal: 66000, hot: false },
+            { name: "1000 RP", price: 115000, normal: 138000, hot: true, badge: "+50" },
+            { name: "2500 RP", price: 280000, normal: 336000, hot: false }
+        ]
+    };
+
+    const walletCatalog = [
+        { name: "Rp 10.000", price: 10000, normal: 11000 },
+        { name: "Rp 25.000", price: 25000, normal: 27500 },
+        { name: "Rp 50.000", price: 50000, normal: 55000 },
+        { name: "Rp 100.000", price: 100000, normal: 110000 },
+        { name: "Rp 250.000", price: 250000, normal: 275000 }
+    ];
+
+    const voucherCatalog = [
+        { name: "$5", price: 85000, normal: 95000 },
+        { name: "$10", price: 165000, normal: 185000 },
+        { name: "$20", price: 325000, normal: 365000 },
+        { name: "$50", price: 800000, normal: 900000 }
+    ];
+
+    const pulsaCatalog = [
+        { name: "Rp 5.000", price: 5500, normal: 6000 },
+        { name: "Rp 10.000", price: 10500, normal: 11500 },
+        { name: "Rp 20.000", price: 20500, normal: 22000 },
+        { name: "Rp 50.000", price: 50500, normal: 54000 },
+        { name: "Rp 100.000", price: 100500, normal: 108000 }
+    ];
+
+    const paymentMethods = [
+        { id: "qris", name: "QRIS", icon: "fas fa-qrcode", desc: "All Banks & E-Wallets" },
+        { id: "gopay", name: "GoPay", icon: "fab fa-google-pay", desc: "Virtual Account" },
+        { id: "ovo", name: "OVO", icon: "fas fa-wallet", desc: "Instant Transfer" },
+        { id: "dana", name: "DANA", icon: "fas fa-mobile-alt", desc: "Mobile Payment" },
+        { id: "bca", name: "BCA", icon: "fas fa-university", desc: "Bank Transfer" }
+    ];
+
+    let currentTab = "game";
+    let selectedGameItem = null;
+    let selectedWalletItem = null;
+    let selectedVoucherItem = null;
+    let selectedPulsaItem = null;
+    let selectedPayment = "qris";
+
+    // Loading screen
+    setTimeout(() => {
+        const loader = document.getElementById("loadingScreen");
+        loader.style.opacity = "0";
+        setTimeout(() => {
+            loader.style.display = "none";
+        }, 800);
+    }, 1500);
+
+    // Navbar scroll effect
+    window.addEventListener("scroll", () => {
+        const navbar = document.getElementById("navbar");
+        if (window.scrollY > 50) {
+            navbar.classList.add("scrolled");
+        } else {
+            navbar.classList.remove("scrolled");
+        }
+    });
+
+    function renderGameProducts() {
+        const game = document.getElementById("gameSelect").value;
+        const products = gameCatalog[game];
+        const container = document.getElementById("gameProducts");
+        container.innerHTML = "";
+        products.forEach(prod => {
+            const div = document.createElement("div");
+            div.className = "product-card";
+            if (selectedGameItem && selectedGameItem.name === prod.name) div.classList.add("selected");
+            const discountPercent = Math.round(((prod.normal - prod.price) / prod.normal) * 100);
+            div.innerHTML = `
+                <div class="product-name">${prod.name}</div>
+                <div class="product-price">Rp ${prod.price.toLocaleString()}</div>
+                <div class="product-original">Rp ${prod.normal.toLocaleString()}</div>
+                ${prod.badge ? `<div class="product-badge ${prod.hot ? 'hot' : ''}">+${prod.badge}</div>` : ''}
+                <div style="font-size: 0.6rem; color: var(--success); margin-top: 4px;">-${discountPercent}%</div>
+            `;
+            div.onclick = () => {
+                document.querySelectorAll("#gameProducts .product-card").forEach(el => el.classList.remove("selected"));
+                div.classList.add("selected");
+                selectedGameItem = prod;
+                updateOrderSummary();
+            };
+            container.appendChild(div);
+        });
+    }
+
+    function renderWalletProducts() {
+        const container = document.getElementById("walletProducts");
+        container.innerHTML = "";
+        walletCatalog.forEach(prod => {
+            const div = document.createElement("div");
+            div.className = "product-card";
+            if (selectedWalletItem && selectedWalletItem.name === prod.name) div.classList.add("selected");
+            const discountPercent = Math.round(((prod.normal - prod.price) / prod.normal) * 100);
+            div.innerHTML = `
+                <div class="product-name">${prod.name}</div>
+                <div class="product-price">Rp ${prod.price.toLocaleString()}</div>
+                <div class="product-original">Rp ${prod.normal.toLocaleString()}</div>
+                <div style="font-size: 0.6rem; color: var(--success);">-${discountPercent}%</div>
+            `;
+            div.onclick = () => {
+                document.querySelectorAll("#walletProducts .product-card").forEach(el => el.classList.remove("selected"));
+                div.classList.add("selected");
+                selectedWalletItem = prod;
+                updateOrderSummary();
+            };
+            container.appendChild(div);
+        });
+    }
+
+    function renderVoucherProducts() {
+        const container = document.getElementById("voucherProducts");
+        container.innerHTML = "";
+        voucherCatalog.forEach(prod => {
+            const div = document.createElement("div");
+            div.className = "product-card";
+            if (selectedVoucherItem && selectedVoucherItem.name === prod.name) div.classList.add("selected");
+            div.innerHTML = `
+                <div class="product-name">${prod.name}</div>
+                <div class="product-price">Rp ${prod.price.toLocaleString()}</div>
+                <div class="product-original">Rp ${prod.normal.toLocaleString()}</div>
+            `;
+            div.onclick = () => {
+                document.querySelectorAll("#voucherProducts .product-card").forEach(el => el.classList.remove("selected"));
+                div.classList.add("selected");
+                selectedVoucherItem = prod;
+                updateOrderSummary();
+            };
+            container.appendChild(div);
+        });
+    }
+
+    function renderPulsaProducts() {
+        const container = document.getElementById("pulsaProducts");
+        container.innerHTML = "";
+        pulsaCatalog.forEach(prod => {
+            const div = document.createElement("div");
+            div.className = "product-card";
+            if (selectedPulsaItem && selectedPulsaItem.name === prod.name) div.classList.add("selected");
+            div.innerHTML = `
+                <div class="product-name">${prod.name}</div>
+                <div class="product-price">Rp ${prod.price.toLocaleString()}</div>
+                <div class="product-original">Rp ${prod.normal.toLocaleString()}</div>
+            `;
+            div.onclick = () => {
+                document.querySelectorAll("#pulsaProducts .product-card").forEach(el => el.classList.remove("selected"));
+                div.classList.add("selected");
+                selectedPulsaItem = prod;
+                updateOrderSummary();
+            };
+            container.appendChild(div);
+        });
+    }
+
+    function renderPaymentMethods() {
+        const container = document.getElementById("paymentMethods");
+        container.innerHTML = "";
+        paymentMethods.forEach(pm => {
+            const div = document.createElement("div");
+            div.className = `payment-item ${selectedPayment === pm.id ? 'selected' : ''}`;
+            div.innerHTML = `
+                <div class="payment-icon"><i class="${pm.icon}"></i></div>
+                <div class="payment-info">
+                    <div class="payment-name">${pm.name}</div>
+                    <div class="payment-desc">${pm.desc}</div>
+                </div>
+                ${selectedPayment === pm.id ? '<i class="fas fa-check-circle" style="color: var(--success);"></i>' : ''}
+            `;
+            div.onclick = () => {
+                document.querySelectorAll(".payment-item").forEach(el => el.classList.remove("selected"));
+                div.classList.add("selected");
+                selectedPayment = pm.id;
+                updateOrderSummary();
+            };
+            container.appendChild(div);
+        });
+    }
+
+    function updateOrderSummary() {
+        let price = 0;
+        let normalPrice = 0;
+        let productName = "-";
+        let targetInfo = "-";
+
+        if (currentTab === "game") {
+            const gameSelect = document.getElementById("gameSelect");
+            const gameName = gameSelect.options[gameSelect.selectedIndex]?.text.split(" ")[0];
+            const userId = document.getElementById("gameUserId").value;
+            if (selectedGameItem) {
+                price = selectedGameItem.price;
+                normalPrice = selectedGameItem.normal;
+                productName = `${gameName} • ${selectedGameItem.name}`;
+                targetInfo = userId || "Not set";
+            }
+        } else if (currentTab === "ewallet") {
+            const walletName = document.getElementById("walletType").options[document.getElementById("walletType").selectedIndex]?.text;
+            const phone = document.getElementById("walletPhone").value;
+            if (selectedWalletItem) {
+                price = selectedWalletItem.price;
+                normalPrice = selectedWalletItem.normal;
+                productName = walletName;
+                targetInfo = phone || "Not set";
+            }
+        } else if (currentTab === "voucher") {
+            const voucherName = document.getElementById("voucherSelect").options[document.getElementById("voucherSelect").selectedIndex]?.text;
+            const email = document.getElementById("voucherEmail").value;
+            if (selectedVoucherItem) {
+                price = selectedVoucherItem.price;
+                normalPrice = selectedVoucherItem.normal;
+                productName = voucherName;
+                targetInfo = email || "Not set";
+            }
+        } else if (currentTab === "pulsa") {
+            const provider = document.getElementById("providerSelect").options[document.getElementById("providerSelect").selectedIndex]?.text;
+            const number = document.getElementById("pulsaNumber").value;
+            if (selectedPulsaItem) {
+                price = selectedPulsaItem.price;
+                normalPrice = selectedPulsaItem.normal;
+                productName = `Pulsa ${provider}`;
+                targetInfo = number || "Not set";
+            }
+        }
+
+        const discount = price > 0 ? normalPrice - price : 0;
+        document.getElementById("orderProduct").innerHTML = productName;
+        document.getElementById("orderTarget").innerHTML = targetInfo;
+        document.getElementById("orderNormal").innerHTML = `Rp ${normalPrice.toLocaleString()}`;
+        document.getElementById("orderDiscount").innerHTML = discount > 0 ? `- Rp ${discount.toLocaleString()}` : "- Rp 0";
+        document.getElementById("orderTotal").innerHTML = `Rp ${price.toLocaleString()}`;
+    }
+
+    function showToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = "toast";
+        toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'}"></i> ${message}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    let countdownInterval;
+    function startCountdown(duration, onExpire) {
+        let timer = duration;
+        const timerElement = document.getElementById("countdownTimer");
+        if (countdownInterval) clearInterval(countdownInterval);
+        countdownInterval = setInterval(() => {
+            const minutes = Math.floor(timer / 60);
+            const seconds = timer % 60;
+            timerElement.textContent = `⏱️ Time remaining: ${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            if (timer <= 0) {
+                clearInterval(countdownInterval);
+                if (onExpire) onExpire();
+            }
+            timer--;
+        }, 1000);
+    }
+
+    function processPayment() {
+        let price = 0;
+        let orderDetail = "";
+
+        if (currentTab === "game") {
+            if (!selectedGameItem) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Please select an amount</div>';
+                return;
+            }
+            const userId = document.getElementById("gameUserId").value.trim();
+            if (!userId) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Enter your Game ID</div>';
+                return;
+            }
+            price = selectedGameItem.price;
+            orderDetail = `${selectedGameItem.name} to ID: ${userId}`;
+        } else if (currentTab === "ewallet") {
+            if (!selectedWalletItem) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Please select an amount</div>';
+                return;
+            }
+            const phone = document.getElementById("walletPhone").value.trim();
+            if (!phone || phone.length < 10) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Enter valid phone number</div>';
+                return;
+            }
+            price = selectedWalletItem.price;
+            orderDetail = `${selectedWalletItem.name} to: ${phone}`;
+        } else if (currentTab === "voucher") {
+            if (!selectedVoucherItem) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Please select an amount</div>';
+                return;
+            }
+            const email = document.getElementById("voucherEmail").value.trim();
+            if (!email || !email.includes("@")) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Enter valid email</div>';
+                return;
+            }
+            price = selectedVoucherItem.price;
+            orderDetail = `${selectedVoucherItem.name} voucher to: ${email}`;
+        } else if (currentTab === "pulsa") {
+            if (!selectedPulsaItem) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Please select an amount</div>';
+                return;
+            }
+            const number = document.getElementById("pulsaNumber").value.trim();
+            if (!number || number.length < 10) {
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Enter valid phone number</div>';
+                return;
+            }
+            price = selectedPulsaItem.price;
+            orderDetail = `${selectedPulsaItem.name} to: ${number}`;
+        }
+
+        if (selectedPayment === "qris") {
+            const modal = document.getElementById("qrModal");
+            const modalDetail = document.getElementById("modalDetail");
+            modalDetail.innerHTML = `
+                <strong>Total Payment</strong><br>
+                <span style="font-size: 1.5rem; color: var(--primary-light); font-weight: 700;">Rp ${price.toLocaleString()}</span><br>
+                <small>${orderDetail}</small>
+            `;
+            modal.classList.add("active");
+            startCountdown(300, () => {
+                modal.classList.remove("active");
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-clock"></i> Payment expired, please retry</div>';
+            });
+
+            const simulateBtn = document.getElementById("simulatePaidBtn");
+            const newBtn = simulateBtn.cloneNode(true);
+            simulateBtn.parentNode.replaceChild(newBtn, simulateBtn);
+            newBtn.onclick = () => {
+                clearInterval(countdownInterval);
+                modal.classList.remove("active");
+                document.getElementById("transactionStatus").innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> ✅ Payment Successful!<br>
+                        <small>Transaction #NEX${Date.now()} - ${orderDetail}</small>
+                    </div>
+                `;
+                showToast(`Payment Rp ${price.toLocaleString()} successful!`, "success");
+                resetSelection();
+            };
+            document.getElementById("closeModalBtn").onclick = () => {
+                clearInterval(countdownInterval);
+                modal.classList.remove("active");
+                document.getElementById("transactionStatus").innerHTML = '<div class="alert alert-error"><i class="fas fa-times-circle"></i> Payment cancelled</div>';
+            };
+        } else {
+            const paymentName = paymentMethods.find(p => p.id === selectedPayment)?.name;
+            document.getElementById("transactionStatus").innerHTML = `
+                <div class="alert alert-info">
+                    <i class="fas fa-spinner fa-pulse"></i> Redirecting to ${paymentName}...
+                </div>
+            `;
+            setTimeout(() => {
+                document.getElementById("transactionStatus").innerHTML = `
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> ✅ Payment via ${paymentName} Successful!<br>
+                        <small>ID: NEX${Date.now()} | ${orderDetail}</small>
+                    </div>
+                `;
+                showToast(`Payment Rp ${price.toLocaleString()} successful!`, "success");
+                resetSelection();
+            }, 2000);
+        }
+    }
+
+    function resetSelection() {
+        selectedGameItem = null;
+        selectedWalletItem = null;
+        selectedVoucherItem = null;
+        selectedPulsaItem = null;
+        renderGameProducts();
+        renderWalletProducts();
+        renderVoucherProducts();
+        renderPulsaProducts();
+        updateOrderSummary();
+    }
+
+    function switchTab(tab) {
+        currentTab = tab;
+        const panels = {
+            game: document.getElementById("gamePanel"),
+            ewallet: document.getElementById("ewalletPanel"),
+            voucher: document.getElementById("voucherPanel"),
+            pulsa: document.getElementById("pulsaPanel")
+        };
+        Object.values(panels).forEach(panel => {
+            if (panel) panel.style.display = "none";
+        });
+        if (panels[tab]) panels[tab].style.display = "block";
+        updateOrderSummary();
+    }
+
+    function showHelp() {
+        showToast("Contact support: wa.me/6281234567890", "info");
+    }
+
+    // Event Listeners
+    document.getElementById("gameSelect")?.addEventListener("change", () => {
+        selectedGameItem = null;
+        renderGameProducts();
+        updateOrderSummary();
+    });
+    document.getElementById("gameUserId")?.addEventListener("input", () => updateOrderSummary());
+    document.getElementById("walletType")?.addEventListener("change", () => updateOrderSummary());
+    document.getElementById("walletPhone")?.addEventListener("input", () => updateOrderSummary());
+    document.getElementById("voucherSelect")?.addEventListener("change", () => updateOrderSummary());
+    document.getElementById("voucherEmail")?.addEventListener("input", () => updateOrderSummary());
+    document.getElementById("providerSelect")?.addEventListener("change", () => updateOrderSummary());
+    document.getElementById("pulsaNumber")?.addEventListener("input", () => updateOrderSummary());
+    document.getElementById("payBtn")?.addEventListener("click", processPayment);
+
+    document.querySelectorAll(".tab").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            switchTab(btn.getAttribute("data-tab"));
+            const tab = btn.getAttribute("data-tab");
+            if (tab === "game") renderGameProducts();
+            else if (tab === "ewallet") renderWalletProducts();
+            else if (tab === "voucher") renderVoucherProducts();
+            else if (tab === "pulsa") renderPulsaProducts();
+        });
+    });
+
+    // Initialize
+    renderGameProducts();
+    renderWalletProducts();
+    renderVoucherProducts();
+    renderPulsaProducts();
+    renderPaymentMethods();
+    updateOrderSummary();
+</script>
+</body>
+</html>

@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Zoku TopUp | Elegance & Speed</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-void: #05070f;
+            --bg-card: rgba(12, 16, 28, 0.65);
+            --glass-border: rgba(110, 145, 255, 0.2);
+            --glow-primary: #6b8eff;
+            --glow-accent: #c084fc;
+            --gold-accent: #e7cf9c;
+            --text-light: #f0f3fa;
+            --text-dim: #a7b3d1;
+            --shadow-elegant: 0 20px 35px -12px rgba(0, 0, 0, 0.6);
+            --transition-smooth: all 0.4s cubic-bezier(0.2, 0.85, 0.4, 1);
+        }
+
+        body {
+            background: radial-gradient(ellipse at 30% 20%, #0b0f1a, #02040c);
+            font-family: 'Inter', 'Poppins', system-ui, -apple-system, sans-serif;
+            color: var(--text-light);
+            line-height: 1.5;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* ========== SPINNING LOADER – MURNI, TANPA ROKET ========== */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #02040c;
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1), visibility 0.7s;
+        }
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-ring {
+            position: relative;
+            width: 130px;
+            height: 130px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .loader-ring svg {
+            width: 100%;
+            height: 100%;
+            animation: spinLoader 1.5s linear infinite;
+        }
+        .loader-ring circle {
+            fill: none;
+            stroke-width: 3.2;
+            stroke-linecap: round;
+            stroke-dasharray: 280;
+            stroke-dashoffset: 85;
+            stroke: url(#gradLoaderSpin);
+            filter: drop-shadow(0 0 8px #6b8eff);
+        }
+        @keyframes spinLoader {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .loader-text-center {
+            position: absolute;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2.5px;
+            background: linear-gradient(125deg, #e0e9ff, #a6c0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: fadePulse 1.8s infinite;
+        }
+        @keyframes fadePulse {
+            0%, 100% { opacity: 0.5; letter-spacing: 2px; }
+            50% { opacity: 1; letter-spacing: 3px; text-shadow: 0 0 6px #6b8eff; }
+        }
+
+        /* GLASS HEADER – TANPA GARIS BAWAH PADA LINK */
+        .header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(3, 6, 15, 0.6);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(107, 142, 255, 0.15);
+            z-index: 1000;
+            transition: 0.3s;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+        .logo-img {
+            height: 48px;
+            filter: drop-shadow(0 0 6px rgba(107, 142, 255, 0.5));
+            transition: transform 0.2s;
+        }
+        .nav-menu {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        .nav-menu a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #ccd9ff;
+            transition: 0.2s;
+            position: relative;
+            /* garis bawah DIHAPUS total */
+        }
+        .nav-menu a:hover {
+            color: white;
+            text-shadow: 0 0 5px #8ba5ff;
+        }
+        /* tidak ada pseudo-element ::after untuk underline */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+        }
+        .hamburger span {
+            width: 28px;
+            height: 2px;
+            background: #eef2ff;
+            border-radius: 2px;
+        }
+
+        /* BUTTON ELEGAN */
+        .btn {
+            padding: 12px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            transition: var(--transition-smooth);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+            letter-spacing: 0.3px;
+            text-decoration: none;
+        }
+        .btn-primary {
+            background: linear-gradient(105deg, #2e3f6e, #4165c7);
+            box-shadow: 0 8px 20px rgba(65, 101, 199, 0.3);
+            color: white;
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 28px rgba(65, 101, 199, 0.5);
+            background: linear-gradient(105deg, #4165c7, #6b8eff);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(107, 142, 255, 0.5);
+            color: #dfe8ff;
+            backdrop-filter: blur(4px);
+        }
+        .btn-secondary:hover {
+            border-color: #6b8eff;
+            background: rgba(107, 142, 255, 0.15);
+            color: white;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            padding: 140px 32px 80px;
+            position: relative;
+        }
+        .hero-content { flex: 1; z-index: 2; }
+        .hero-title {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to right, #ffffff, #c7dbff, #9bb1ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #f7e2b0, #ffcd7e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: #b7c3e6;
+            max-width: 520px;
+            margin: 1.2rem 0 2rem;
+        }
+        .hero-image { flex: 1; display: flex; justify-content: center; }
+        .photo-img {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 2rem;
+            box-shadow: 0 30px 45px -20px black;
+            border: 1px solid rgba(255,255,240,0.1);
+            transition: 0.3s;
+        }
+
+        /* SECTION GLOBAL */
+        section {
+            padding: 110px 0;
+            opacity: 0;
+            transform: translateY(45px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+        section.visible { opacity: 1; transform: translateY(0); }
+        .section-header { text-align: center; margin-bottom: 3.5rem; }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 700;
+            background: linear-gradient(145deg, #f1f5ff, #b8cbff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .section-subtitle { color: #98abcf; margin-top: 0.6rem; }
+
+        /* LAYANAN CARD – ELEGAN */
+        .layanan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .layanan-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(14px);
+            border-radius: 2rem;
+            padding: 2rem 1.6rem;
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s;
+            text-align: center;
+        }
+        .layanan-card:hover {
+            transform: translateY(-12px);
+            border-color: rgba(107, 142, 255, 0.65);
+            background: rgba(16, 21, 38, 0.85);
+            box-shadow: 0 28px 45px -12px rgba(0, 0, 0, 0.6);
+        }
+        .featured-badge {
+            background: rgba(231, 207, 156, 0.18);
+            color: var(--gold-accent);
+            font-size: 0.7rem;
+            padding: 4px 14px;
+            border-radius: 50px;
+            display: inline-block;
+            margin-bottom: 1rem;
+            border: 0.4px solid rgba(231, 207, 156, 0.5);
+        }
+        .card-icon {
+            width: 72px;
+            height: 72px;
+            background: linear-gradient(145deg, #1b2342, #0b0f20);
+            border-radius: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: #8aabff;
+            transition: 0.2s;
+        }
+        .layanan-card:hover .card-icon { transform: scale(1.05); color: var(--gold-accent); }
+        .card-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            margin: 1rem 0 1.6rem;
+        }
+        .card-features span {
+            background: rgba(107, 142, 255, 0.12);
+            padding: 5px 12px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+        .card-btn {
+            background: rgba(59, 85, 175, 0.8);
+            padding: 10px 26px;
+            border-radius: 40px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            display: inline-block;
+            transition: 0.25s;
+        }
+        .card-btn:hover { background: #6b8eff; box-shadow: 0 0 12px #6b8eff; }
+
+        /* TENTANG + STATS */
+        .tentang-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3.5rem;
+            align-items: center;
+        }
+        .stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .stat h3 {
+            font-size: 2.6rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ffdfa5, #ffbc6e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .imgdiskon {
+            width: 100%;
+            border-radius: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,215,140,0.2);
+        }
+
+        /* KONTAK - GLASS MURNI, TANPA underline icon */
+        .kontak-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.8rem;
+        }
+        .kontak-info {
+            background: rgba(8, 12, 24, 0.55);
+            backdrop-filter: blur(14px);
+            border-radius: 2rem;
+            padding: 2rem;
+            border: 1px solid #293256;
+        }
+        .info-item {
+            display: flex;
+            gap: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        .info-icon {
+            width: 52px;
+            height: 52px;
+            background: linear-gradient(145deg, #1f2b54, #111833);
+            border-radius: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: #ffda9e;
+        }
+        .kontak-form {
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(14px);
+            padding: 2rem;
+            border-radius: 2rem;
+            border: 1px solid #2c3562;
+        }
+        .form-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            background: #0e1222;
+            border: 1px solid #2f3b6b;
+            border-radius: 1.2rem;
+            padding: 14px 20px;
+            color: white;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .form-group input:focus, .form-group textarea:focus { border-color: #6b8eff; outline: none; box-shadow: 0 0 0 2px rgba(107,142,255,0.25); }
+        .form-group label {
+            position: absolute;
+            left: 20px;
+            top: 14px;
+            color: #9aaecf;
+            transition: 0.2s;
+            pointer-events: none;
+        }
+        .form-group input:focus + label, .form-group textarea:focus + label,
+        .form-group input:not(:placeholder-shown) + label, .form-group textarea:not(:placeholder-shown) + label {
+            top: -8px;
+            left: 16px;
+            font-size: 0.7rem;
+            background: #0e1222;
+            padding: 0 6px;
+            color: #8ba5ff;
+        }
+        .form-row { display: flex; gap: 1rem; }
+
+        /* FOOTER – TANPA GARIS BAWAH PADA ICON */
+        .footer {
+            background: #01030c;
+            border-top: 1px solid #182040;
+            padding: 3rem 0 2rem;
+        }
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .footer-social a {
+            background: #121a30;
+            width: 46px;
+            height: 46px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-left: 14px;
+            color: #d6e3ff;
+            font-size: 1.2rem;
+            transition: 0.25s;
+            text-decoration: none; /* HAPUS underline */
+        }
+        .footer-social a:hover {
+            background: #5b7fdf;
+            transform: translateY(-5px);
+            color: white;
+            box-shadow: 0 5px 12px rgba(91,127,223,0.3);
+        }
+        /* tidak ada garis bawah sama sekali di footer links */
+        a, a:hover, a:focus {
+            text-decoration: none;
+        }
+
+        @media (max-width: 860px) {
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: -100%;
+                width: 100%;
+                background: rgba(2, 5, 15, 0.96);
+                backdrop-filter: blur(24px);
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+                transition: 0.3s;
+            }
+            .nav-menu.active { left: 0; }
+            .hamburger { display: flex; }
+            .hero, .tentang-content, .kontak-content { grid-template-columns: 1fr; text-align: center; }
+            .hero-buttons { justify-content: center; }
+            .stats { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <!-- PRELOADER SPINNING ELEGAN (NO ROCKET, NO UNDERLINE) -->
+    <div class="preloader" id="preloader">
+        <div class="loader-ring">
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <linearGradient id="gradLoaderSpin" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#6b8eff" />
+                        <stop offset="100%" stop-color="#c084fc" />
+                    </linearGradient>
+                </defs>
+                <circle cx="50" cy="50" r="42" stroke="url(#gradLoaderSpin)" stroke-width="3" fill="none" stroke-dasharray="260" stroke-dashoffset="85" />
+            </svg>
+            <span class="loader-text-center">ZOKU</span>
+        </div>
+    </div>
+
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo"><img src="zoku rev.png" alt="Zoku Elegant" class="logo-img" onerror="this.src='https://placehold.co/140x50?text=ZOKU'"></div>
+            <ul class="nav-menu">
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#layanan">Layanan</a></li>
+                <li><a href="#tentang">Tentang</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="hamburger"><span></span><span></span><span></span></div>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Layanan Premium <span class="gradient-text">Tanpa Batas</span><br> TopUp & Cetak Elegan</h1>
+            <p class="hero-subtitle">Kecepatan, kualitas, dan desain eksklusif. Dari top-up game hingga print kelas atas — semua dalam satu wadah berkelas.</p>
+            <div class="hero-buttons">
+                <a href="#layanan" class="btn btn-primary"><i class="fas fa-bolt"></i> Jelajahi Layanan</a>
+                <a href="#kontak" class="btn btn-secondary"><i class="fas fa-crown"></i> Konsultasi VIP</a>
+            </div>
+        </div>
+        <div class="hero-image"><img src="gs logo bg.jpeg" alt="Zoku showcase" class="photo-img" onerror="this.src='https://placehold.co/500x500?text=ELEGANT+STUDIO'"></div>
+    </section>
+
+    <section id="layanan" class="layanan">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Signature Services</h2><p class="section-subtitle">Pengalaman tak terlupakan, harga tetap bersahabat</p></div>
+            <div class="layanan-grid">
+                <div class="layanan-card"><div class="featured-badge">⭐ MOST LOVED</div><div class="card-icon"><i class="fas fa-print"></i></div><h3>Print & Fotocopy</h3><p>Cetak dokumen berwarna, hitam putih, dan binding elegan. Kualitas galeri.</p><div class="card-features"><span>Cetak cepat</span><span>Scan HD</span><span>Art Paper</span></div><a href="print.html" class="card-btn">Pesan →</a></div>
+                <div class="layanan-card"><div class="card-icon"><i class="fas fa-gamepad"></i></div><h3>TopUp Game</h3><p>ML, FF, Valorant, PUBG, Free Fire, dan e-wallet instant termurah se-Indonesia.</p><div class="card-features"><span>24/7 Auto</span><span>Bonus besar</span><span>Garansi</span></div><a href="TopupGame.html" class="card-btn">TopUp Sekarang →</a></div>
+                <div class="layanan-card"><div class="card-icon"><i class="fas fa-layer-group"></i></div><h3>Laminating</h3><p>Laminasi glossy/doff, anti gelembung, melindungi dokumen penting Anda.</p><div class="card-features"><span>A3/A4/KTP</span><span>Rapi</span><span>Tahan lama</span></div><a href="laminating.html" class="card-btn">Laminasi →</a></div>
+                <div class="layanan-card"><div class="card-icon"><i class="fas fa-id-card"></i></div><h3>ID Card Custom</h3><p>Desain elegan, pilihan bahan PVC tebal, cocok untuk perusahaan & acara eksklusif.</p><div class="card-features"><span>Free template</span><span>Cetak satuan</span><span>Murah</span></div><a href="idCard.html" class="card-btn">Buat ID Card →</a></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tentang" class="tentang">
+        <div class="container">
+            <div class="tentang-content">
+                <div>
+                    <h2 class="section-title">Elegan dalam Setiap Detail</h2>
+                    <p style="color:#bfcbee; margin-top: 1rem;">Zoku TopUp hadir dengan sentuhan modern dan layanan premium. Dari print warna yang memukau hingga top-up game super kilat, kami mengutamakan kepuasan dan kemewahan tanpa ribet.</p>
+                    <div class="stats">
+                        <div class="stat"><h3 data-target="890">0</h3><p>Pelanggan Senang</p></div>
+                        <div class="stat"><h3 data-target="99">0%</h3><p>Rating Positif</p></div>
+                        <div class="stat"><h3 data-target="32">0</h3><p>Partner Official</p></div>
+                    </div>
+                </div>
+                <div><img src="diskon.jpeg" alt="Promo spesial" class="imgdiskon" onerror="this.src='https://placehold.co/500x500?text=DISKON+EKSKLUSIF'"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontak" class="kontak">
+        <div class="container">
+            <div class="section-header"><h2 class="section-title">Hubungi Tim Kami</h2><p class="section-subtitle">Kami siap melayani dengan sentuhan personal</p></div>
+            <div class="kontak-content">
+                <div class="kontak-info">
+                    <div class="info-item"><div class="info-icon"><i class="fab fa-whatsapp"></i></div><div><h4>WhatsApp Concierge</h4><p>+62 821-6496-0213</p><small>Fast response 24/7</small></div></div>
+                    <div class="info-item"><div class="info-icon"><i class="fas fa-envelope"></i></div><div><h4>Email Prioritas</h4><p>zokutopup@gmail.com</p></div></div>
+                    <div class="info-item"><div class="info-icon"><i class="fas fa-map-marker-alt"></i></div><div><h4>Lokasi Premium</h4><p>Tanjung Ledong 21381, Sumatra Utara</p></div></div>
+                </div>
+                <form class="kontak-form" id="kontakForm">
+                    <div class="form-group"><input type="text" id="nama" placeholder=" " required><label>Nama Lengkap</label></div>
+                    <div class="form-row"><div class="form-group"><input type="email" id="email" placeholder=" " required><label>Email</label></div><div class="form-group"><input type="tel" id="phone" placeholder=" "><label>Telepon</label></div></div>
+                    <div class="form-group"><textarea id="pesan" rows="4" placeholder=" " required></textarea><label>Detail pesanan / layanan yang diinginkan</label></div>
+                    <button type="submit" class="btn btn-primary btn-full" style="width:100%; justify-content:center;"><i class="fas fa-paper-plane"></i> Kirim & Dapatkan Penawaran</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div><span style="font-size: 1.7rem; font-weight: 600;">Zoku TopUp</span><p style="color:#919fc2; margin-top: 5px;">Elegant Digital Solutions</p></div>
+                <div class="footer-social">
+                    <a href="https://wa.me/6282164960213" target="_blank" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://www.instagram.com/zokutopup" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a href="https://t.me/Zokutopup" target="_blank" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
+            <div class="footer-bottom" style="text-align:center; margin-top: 2rem; border-top: 1px solid #162041; padding-top: 1.6rem;"><p>© 2025 Zoku TopUp — Elegan, Cepat, Terpercaya</p></div>
+        </div>
+    </footer>
+
+    <script>
+        (function() {
+            // PRELOADER ONLY SPINNING (No underline, no rocket)
+            const preloader = document.getElementById('preloader');
+            function hidePreloader() {
+                if(preloader) {
+                    preloader.classList.add('hidden');
+                    document.body.style.overflow = '';
+                    initAllElegant();
+                }
+            }
+            setTimeout(hidePreloader, 1500);
+            setTimeout(() => { if(preloader && !preloader.classList.contains('hidden')) hidePreloader(); }, 4000);
+
+            function initAllElegant() {
+                // reveal sections
+                const sections = document.querySelectorAll('section');
+                const observerSections = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if(entry.isIntersecting) entry.target.classList.add('visible');
+                    });
+                }, { threshold: 0.12 });
+                sections.forEach(s => observerSections.observe(s));
+
+                // stats counter elegant
+                const counters = document.querySelectorAll('.stat h3[data-target]');
+                counters.forEach(counter => {
+                    const updateNumber = () => {
+                        const targetVal = parseInt(counter.getAttribute('data-target'));
+                        let current = 0;
+                        const step = targetVal / 45;
+                        const timer = setInterval(() => {
+                            current += step;
+                            if(current >= targetVal) {
+                                let suffix = (counter.innerText.includes('%') ? '%' : '');
+                                if(counter.getAttribute('data-target') === '99') counter.innerText = '99%';
+                                else counter.innerText = targetVal + (targetVal > 300 ? '+' : '');
+                                clearInterval(timer);
+                            } else {
+                                counter.innerText = Math.floor(current);
+                            }
+                        }, 30);
+                    };
+                    const obsCounter = new IntersectionObserver((entries) => {
+                        if(entries[0].isIntersecting) {
+                            updateNumber();
+                            obsCounter.disconnect();
+                        }
+                    }, { threshold: 0.5 });
+                    obsCounter.observe(counter);
+                });
+
+                // mobile menu handler
+                const hamburger = document.querySelector('.hamburger');
+                const navMenu = document.querySelector('.nav-menu');
+                if(hamburger) hamburger.addEventListener('click', () => navMenu.classList.toggle('active'));
+                document.querySelectorAll('.nav-menu a').forEach(link => link.addEventListener('click', () => navMenu.classList.remove('active')));
+
+                // Smooth scroll tanpa underline
+                document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                    anchor.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        const targetId = this.getAttribute('href').substring(1);
+                        const targetElem = document.getElementById(targetId);
+                        if(targetElem) window.scrollTo({ top: targetElem.offsetTop - 85, behavior: 'smooth' });
+                    });
+                });
+
+                // contact form
+                const form = document.getElementById('kontakForm');
+                if(form) {
+                    form.addEventListener('submit', (e) => {
+                        e.preventDefault();
+                        const btn = form.querySelector('button[type="submit"]');
+                        const originalHtml = btn.innerHTML;
+                        btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...';
+                        setTimeout(() => {
+                            alert('✨ Terima kasih! Pesan Anda telah diterima. Tim Zoku akan membalas dengan penawaran spesial ✨');
+                            form.reset();
+                            btn.innerHTML = originalHtml;
+                        }, 1000);
+                    });
+                }
+
+                // add visible class for initial sections in view
+                setTimeout(() => {
+                    sections.forEach(s => { if(s.getBoundingClientRect().top < window.innerHeight - 100) s.classList.add('visible'); });
+                }, 200);
+            }
+        })();
+    </script>
+</body>
+</html>

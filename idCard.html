@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jasa ID Card - Zoku TopUp</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .logo h2 {
+            background: var(--primary);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .logo-img {
+            mix-blend-mode: multiply;
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #e74c3c;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .catalog {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .catalog h2 {
+            margin-bottom: 2rem;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .category-tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 0.5rem;
+            margin-bottom: 2rem;
+            overflow-x: auto;
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            border: 2px solid #e9ecef;
+            border-radius: 15px;
+            padding: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-card:hover, .product-card.selected {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.2);
+            transform: translateY(-5px);
+        }
+
+        .product-card.selected::before {
+            content: '✓';
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            width: 25px;
+            height: 25px;
+            background: #28a745;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-desc {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .order-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+        }
+
+        .summary-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .customer-info {
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .quantity-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #e9ecef;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .qty-btn:hover {
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .qty-input {
+            width: 70px;
+            text-align: center;
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+        }
+
+        .total-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.8rem;
+            font-size: 1.1rem;
+        }
+
+        .total-final {
+            font-size: 1.8rem;
+            font-weight: bold;
+            border-top: 2px solid rgba(255,255,255,0.3);
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .no-product {
+            text-align: center;
+            color: #999;
+            padding: 3rem;
+            font-size: 1.1rem;
+        }
+
+        .preview-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px dashed #dee2e6;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .preview-section:hover {
+            border-color: #667eea;
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .preview-section.has-file {
+            border-style: solid;
+            background: white;
+        }
+
+        .success-message {
+            background: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .order-summary {
+                position: static;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+               <div class="logo">
+                    <h2> <img src="zoku rev.png" alt="Logo" class="logo-img"></h2>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="layanan.html" class="nav-link">Back</a>
+                </li>
+                <li class="nav-item">
+                    <a href="laminating.html" class="nav-link">Laminating</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">ID Card</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="main-content">
+            <!-- Product Catalog -->
+            <div class="catalog">
+                <h2>
+                    <i class="fas fa-id-card"></i>
+                    Pilih Paket ID Card
+                </h2>
+
+                <div class="category-tabs">
+                    <button class="tab-btn active" data-category="standard">Standard</button>
+                    <button class="tab-btn" data-category="premium">Premium</button>
+                    <button class="tab-btn" data-category="vip">VIP</button>
+                    <button class="tab-btn" data-category="custom">Custom</button>
+                    <button class="tab-btn" data-category="promo">Promo</button>
+                </div>
+
+                <div class="products-grid" id="productsGrid">
+                    <!-- Products akan dimuat via JS -->
+                </div>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <div class="summary-header">
+                    <i class="fas fa-id-card-alt"></i>
+                    <h3>Pemesanan ID Card</h3>
+                </div>
+
+                <div class="customer-info">
+                    <div class="form-group">
+                        <label>Nama / Instansi <span style="color: red;">*</span></label>
+                        <input type="text" id="customerName" placeholder="PT. Maju Jaya / Budi Santoso" required>
+                    </div>
+                    <div class="form-group">
+                        <label>No. WhatsApp <span style="color: red;">*</span></label>
+                        <input type="tel" id="whatsapp" placeholder="08xxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Alamat Pengiriman</label>
+                        <input type="text" id="address" placeholder="Opsional">
+                    </div>
+                </div>
+
+                <div id="selectedProductInfo" style="display: none;">
+                    <div class="form-group">
+                        <label>Paket ID Card Terpilih</label>
+                        <div style="padding: 1rem; background: #f8f9fa; border-radius: 10px;">
+                            <strong id="productName"></strong><br>
+                            <small id="productDesc"></small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Jumlah <span style="color: red;">*</span></label>
+                        <div class="quantity-group">
+                            <button type="button" class="qty-btn" id="qtyMinus">-</button>
+                            <input type="number" class="qty-input" id="quantity" value="1" min="1">
+                            <button type="button" class="qty-btn" id="qtyPlus">+</button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Ukuran Kartu <span style="color: red;">*</span></label>
+                        <select id="size" required>
+                            <option value="">Pilih ukuran</option>
+                            <option value="85.6x54mm (Standard)">85.6x54mm (Standard ATM)</option>
+                            <option value="Custom Size">Custom Size</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Keterangan Khusus</label>
+                        <textarea rows="3" id="notes" placeholder="Logo, QR Code, RFID, strip magnetik, warna dominan, dll..."></textarea>
+                    </div>
+                </div>
+
+                <div class="preview-section" id="previewSection">
+                    <i class="fas fa-cloud-upload-alt" style="font-size: 3rem; color: #adb5bd; margin-bottom: 1rem;"></i>
+                    <p>Upload Desain ID Card (PDF/JPG/PNG)</p>
+                    <small>Maksimal 50MB</small>
+                    <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                </div>
+
+                <div class="total-section" id="totalSection" style="display: none;">
+                    <div class="total-item">
+                        <span>Harga Satuan</span>
+                        <span id="pricePerUnit">Rp 0</span>
+                    </div>
+                    <div class="total-item">
+                        <span>Jumlah</span>
+                        <span id="qtyDisplay">0</span>
+                    </div>
+                    <div class="total-final">
+                        Total Bayar: <span id="totalAmount">Rp 0</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="orderBtn" disabled>
+                    <i class="fas fa-whatsapp"></i> Pesan ID Card via WhatsApp
+                </button>
+
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i> Pesanan ID Card berhasil dikirim!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data Produk ID Card
+        const productsData = {
+            standard: [
+                { id: 'idcard-standard', name: 'ID Card Standard', desc: 'PVC 0.76mm + Laminasi', price: 12000, icon: 'fas fa-id-card' },
+                { id: 'idcard-standard10', name: 'Paket 10pcs', desc: 'Standard (Rp10.000/pcs)', price: 100000, icon: 'fas fa-id-cards' },
+                { id: 'idcard-standard50', name: 'Paket 50pcs', desc: 'Standard (Rp9.000/pcs)', price: 450000, icon: 'fas fa-id-cards' }
+            ],
+            premium: [
+                { id: 'idcard-premium', name: 'ID Card Premium', desc: 'Laminasi Doff + Rounding', price: 15000, icon: 'fas fa-id-card-alt' },
+                { id: 'idcard-premium-qr', name: 'Premium + QR Code', desc: 'QR + Data Instansi', price: 18000, icon: 'fas fa-qrcode' },
+                { id: 'idcard-premium10', name: 'Paket 10pcs Premium', desc: '(Rp12.500/pcs)', price: 125000, icon: 'fas fa-id-cards' }
+            ],
+            vip: [
+                { id: 'idcard-vip', name: 'ID Card VIP', desc: 'UV Spot + Emboss + Strip', price: 25000, icon: 'fas fa-crown' },
+                { id: 'idcard-vip-rfid', name: 'VIP + RFID/NFC', desc: 'Access Control Ready', price: 35000, icon: 'fas fa-wifi' },
+                { id: 'idcard-vip-gold', name: 'VIP Gold Effect', desc: 'Metalic Premium', price: 40000, icon: 'fas fa-gem' }
+            ],
+            custom: [
+                { id: 'idcard-custom-shape', name: 'Custom Shape', desc: 'Bentuk Custom', price: 30000, icon: 'fas fa-cut' },
+                { id: 'idcard-transparent', name: 'Transparent PVC', desc: 'PVC Transparan', price: 28000, icon: 'fas fa-eye' },
+                { id: 'idcard-wood', name: 'Wood Effect', desc: 'Kayu Premium', price: 45000, icon: 'fas fa-tree' }
+            ],
+            promo: [
+                { id: 'idcard-promo100', name: 'PAKET 100pcs', desc: 'Standard + Free Desain', price: 900000, icon: 'fas fa-percent' },
+                { id: 'idcard-promo500', name: 'PAKET 500pcs', desc: 'Premium + Free Ongkir', price: 4000000, icon: 'fas fa-gift' },
+                { id: 'idcard-flashsale', name: 'FLASH SALE 20pcs', desc: 'Standard -30%', price: 168000, icon: 'fas fa-bolt' }
+            ]
+        };
+
+        let selectedProduct = null;
+        let currentCategory = 'standard';
+
+        // Initialize
+        function init() {
+            renderProducts('standard');
+            setupEventListeners();
+            calculateTotal();
+        }
+
+        // Render Products
+        function renderProducts(category) {
+            const grid = document.getElementById('productsGrid');
+            const products = productsData[category] || [];
+            
+            grid.innerHTML = products.map(product => `
+                <div class="product-card ${selectedProduct?.id === product.id ? 'selected' : ''}" 
+                     data-product='${JSON.stringify(product)}'>
+                    <div class="product-icon">
+                        <i class="${product.icon}"></i>
+                    </div>
+                    <div class="product-name">${product.name}</div>
+                    <div class="product-desc">${product.desc}</div>
+                    <div style="font-weight: bold; color: #667eea; font-size: 1.1rem; margin-top: 0.5rem;">
+                        Rp ${formatRupiah(product.price)}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Event Listeners
+        function setupEventListeners() {
+            // Category Tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+                    currentCategory = e.target.dataset.category;
+                    renderProducts(currentCategory);
+                });
+            });
+
+            // Product Selection
+            document.getElementById('productsGrid').addEventListener('click', (e) => {
+                if (e.target.closest('.product-card')) {
+                    const productCard = e.target.closest('.product-card');
+                    const product = JSON.parse(productCard.dataset.product);
+                    selectProduct(product);
+                }
+            });
+
+            // Quantity Controls
+            document.getElementById('qtyMinus').addEventListener('click', () => {
+                const qty = parseInt(document.getElementById('quantity').value) || 1;
+                if (qty > 1) document.getElementById('quantity').value = qty - 1;
+                calculateTotal();
+            });
+
+            document.getElementById('qtyPlus').addEventListener('click', () => {
+                const qty = parseInt(document.getElementById('quantity').value) || 1;
+                document.getElementById('quantity').value = qty + 1;
+                calculateTotal();
+            });
+
+            document.getElementById('quantity').addEventListener('input', calculateTotal);
+
+            // File Upload
+            const previewSection = document.getElementById('previewSection');
+            const fileInput = document.getElementById('fileInput');
+
+            previewSection.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', handleFileUpload);
+
+            // Order Button
+            document.getElementById('orderBtn').addEventListener('click', placeOrder);
+
+            // Form validation real-time
+            document.getElementById('customerName').addEventListener('input', validateForm);
+            document.getElementById('whatsapp').addEventListener('input', validateForm);
+            document.getElementById('size').addEventListener('change', validateForm);
+        }
+
+        // Select Product
+        function selectProduct(product) {
+            selectedProduct = product;
+            
+            // Update UI
+            document.getElementById('productName').textContent = product.name;
+            document.getElementById('productDesc').textContent = product.desc;
+            document.getElementById('selectedProductInfo').style.display = 'block';
+            
+            // Update product cards
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.classList.toggle('selected', JSON.parse(card.dataset.product).id === product.id);
+            });
+            
+            document.getElementById('quantity').value = 1;
+            calculateTotal();
+            validateForm();
+        }
+
+        // Calculate Total
+        function calculateTotal() {
+            if (!selectedProduct) {
+                document.getElementById('totalSection').style.display = 'none';
+                document.getElementById('orderBtn').disabled = true;
+                return;
+            }
+
+            const pricePerUnit = selectedProduct.price;
+            const quantity = parseInt(document.getElementById('quantity').value) || 1;
+            const total = pricePerUnit * quantity;
+
+            document.getElementById('pricePerUnit').textContent = formatRupiah(pricePerUnit);
+            document.getElementById('qtyDisplay').textContent = quantity;
+            document.getElementById('totalAmount').textContent = formatRupiah(total);
+            
+            document.getElementById('totalSection').style.display = 'block';
+            validateForm();
+        }
+
+        // Validate Form
+        function validateForm() {
+            const name = document.getElementById('customerName').value.trim();
+            const whatsapp = document.getElementById('whatsapp').value.trim();
+            const size = document.getElementById('size').value;
+            const hasProduct = selectedProduct !== null;
+
+            document.getElementById('orderBtn').disabled = !(name && whatsapp && size && hasProduct);
+        }
+
+        // File Upload Handler
+        function handleFileUpload(e) {
+            const file = e.target.files[0];
+            const previewSection = document.getElementById('previewSection');
+            
+            if (file && file.size < 50 * 1024 * 1024) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    previewSection.innerHTML = `
+                        <img src="${e.target.result}" style="max-width: 100%; max-height: 200px; object-fit: contain; border-radius: 8px;">
+                        <p style="margin-top: 1rem; color: #28a745;"><i class="fas fa-check"></i> Desain ID Card berhasil diupload</p>
+                        <small>${file.name} (${formatFileSize(file.size)})</small>
+                        <input type="file" id="fileInput" accept=".pdf,.jpg,.jpeg,.png" style="display: none;">
+                    `;
+                    previewSection.classList.add('has-file');
+                };
+                reader.readAsDataURL(file);
+            } else if (file) {
+                alert('❌ File terlalu besar! Maksimal 50MB');
+                e.target.value = '';
+            }
+        }
+
+        // PLACE ORDER
+        function placeOrder() {
+            if (!selectedProduct) return;
+
+            const orderData = {
+                id: Date.now(),
+                customerName: document.getElementById('customerName').value.trim(),
+                whatsapp: document.getElementById('whatsapp').value.trim(),
+                address: document.getElementById('address').value.trim(),
+                product: selectedProduct.name,
+                desc: document.getElementById('productDesc').textContent,
+                quantity: document.getElementById('quantity').value,
+                size: document.getElementById('size').value,
+                notes: document.getElementById('notes').value,
+                total: document.getElementById('totalAmount').textContent,
+                status: 'new',
+                timestamp: new Date().toISOString()
+            };
+
+            saveOrderToStorage(orderData);
+
+            const message = `🆔 *PESANAN ID CARD ZOKU TOPUP*\n\n` +
+                `👤 *Pelanggan:*\n` +
+                `Nama: ${orderData.customerName}\n` +
+                `WhatsApp: ${orderData.whatsapp}\n` +
+                `${orderData.address ? `📍 Alamat: ${orderData.address}\n` : ''}\n\n` +
+                `🎯 *Detail Pesanan:*\n` +
+                `Paket: ${orderData.product}\n` +
+                `Spesifikasi: ${orderData.desc}\n` +
+                `Jumlah: ${orderData.quantity} pcs\n` +
+                `Ukuran: ${orderData.size}\n` +
+                `Keterangan: ${orderData.notes || 'Tidak ada'}\n\n` +
+                `💰 *TOTAL: ${orderData.total}*\n` +
+                `🆔 ID Pesanan: #${orderData.id}\n\n` +
+                `⚡ *Siap diproses dalam 24 jam!*`;
+
+            const whatsappUrl = `https://wa.me/6282164960213?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+            
+            showSuccess();
+        }
+
+        function saveOrderToStorage(order) {
+            const orders = JSON.parse(localStorage.getItem('idcard_orders')) || [];
+            orders.unshift(order);
+            localStorage.setItem('idcard_orders', JSON.stringify(orders));
+        }
+
+        function showSuccess() {
+            const successMsg = document.getElementById('successMessage');
+            successMsg.style.display = 'block';
+            successMsg.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+            }, 5000);
+        }
+
+        function formatRupiah(amount) {
+            return new Intl.NumberFormat('id-ID').format(amount);
+        }
+
+        function formatFileSize(bytes) {
+            if (bytes === 0) return '0 Bytes';
+            const k = 1024;
+            const sizes = ['Bytes', 'KB', 'MB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        init();
+    </script>
+</body>
+</html>
